@@ -51,7 +51,7 @@ The following substitution matrices are available (BLOSUM62 is the default optio
 
 If you decide to use a custom matrix, it should adhere to the format used by
 [DIAMOND](https://github.com/bbuchfink/diamond/wiki/3.-Command-line-options) and 
-[BioAlignments](https://biojulia.net/BioAlignments.jl/dev/pairalign/#Substitution-matrix-types-1).
+[BioAlignments.jl](https://biojulia.net/BioAlignments.jl/dev/pairalign/#Substitution-matrix-types-1).
 Down below is an example of what such a Matrix could look like:
 
 ```
