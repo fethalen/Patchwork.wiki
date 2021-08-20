@@ -22,7 +22,7 @@
 The provided list should be a Julia vector where each parameter and it's desired value is separated
 by a comma (`,`). These are the DIAMOND parameters used by default:
 
-```
+```julia
 ["--evalue", 0.001, "--frameshift", 15, "--threads", Sys.CPU_THREADS, "--ultra-sensitive"]
 ```
 
