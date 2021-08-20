@@ -17,7 +17,7 @@
 | `--gapopen NUMBER` | Set the gap open penalty to `NUMBER` (where `NUMBER` is a positive integer) |
 | `--gapextend NUMBER` | Set the gap extension penalty to `NUMBER` (where `NUMBER` is a positive integer) |
 
-#### Setting the `--diamond-flags` parameter
+#### Choosing custom DIAMOND flags
 
 The provided list should be a Julia vector where each parameter and it's desired value is separated
 by a comma (`,`). These DIAMOND parameters used by default:
