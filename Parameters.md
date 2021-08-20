@@ -17,6 +17,21 @@
 | `--gapopen NUMBER` | Set the gap open penalty to `NUMBER` (where `NUMBER` is a positive integer) |
 | `--gapextend NUMBER` | Set the gap extension penalty to `NUMBER` (where `NUMBER` is a positive integer) |
 
+#### Setting the `--diamond-flags` parameter
+
+The provided list should be a Julia vector where each parameter and it's desired value is separated
+by a comma (`,`). These DIAMOND parameters used by default:
+
+```
+["--evalue", 0.001, "--frameshift", 15, "--threads", "--ultra-sensitive", Sys.CPU_THREADS]
+```
+
+There are some things to keep in mind when constructing such a list on your own:
+
+1. The default values are overwritten when this flag is set
+2. `--threads`, `--query`, `--db`, `--outfmt`, and `--out` are all utilized by Patchwork and are thus forbidden
+3. Similarly, you may not change the BLAST algorithm that is used
+
 #### Choosing a substitution matrix
 
 The following substitution matrices are available (BLOSUM62 is the default option).
