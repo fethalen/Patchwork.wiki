@@ -13,7 +13,9 @@
 |----|----|
 | `--diamond-flags LIST` | A list of flags used by DIAMOND |
 | `--matrix NAME` | Set the substitution matrix to `NAME` (default: BLOSUM62) |
-| `--custom-matrix ` | Set a custom substitution matrix |
+| `--custom-matrix PATH` | Set substitution matrix to the custom matrix in `PATH` |
+| `--gapopen NUMBER` | Set the gap open penalty to `NUMBER` (where `NUMBER` is a positive integer) |
+| `--gapextend NUMBER` | Set the gap extension penalty to `NUMBER` (where `NUMBER` is a positive integer) |
 
 #### Choosing a substitution matrix
 
@@ -29,6 +31,8 @@ The following substitution matrices are available (BLOSUM62 is the default optio
 | PAM250   | (11-15)/3; (13-17)/2; (17-21)/1              | 14/2                  |
 | PAM70    | (6-8)/2; (9-11)/1                            | 10/1                  |
 | PAM30    | (5-7)/2; (8-10)/1                            | 9/1                   |
+
+#### Using a custom substitution matrix
 
 If you decide to use a custom matrix, it should adhere to the format used by
 [DIAMOND](https://github.com/bbuchfink/diamond/wiki/3.-Command-line-options) and 
@@ -66,17 +70,6 @@ B -2 -1  3  4 -3  0  1 -1  0 -3 -4  0 -3 -3 -2  0 -1 -4 -3 -3  4  1 -1
 Z -1  0  0  1 -3  3  4 -2  0 -3 -3  1 -1 -3 -1  0 -1 -3 -2 -2  1  4 -1
 X  0 -1 -1 -1 -2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -2  0  0 -2 -1 -1 -1 -1 -1
 ```
-
-        "--gapopen"
-            help = "Set gap open penalty (positive integer)"
-            arg_type = Int64
-            default = 11
-            metavar = "NUMBER"
-        "--gapextend"
-            help = "Set gap extension penalty (positive integer)"
-            arg_type = Int64
-            default = 1
-            metavar = "NUMBER"
         "--seq-type"
             help = "Type of input alignments (nucleotide/aminoacid; default: autodetect)"
             default = "autodetect"
