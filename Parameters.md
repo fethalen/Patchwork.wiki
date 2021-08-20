@@ -23,7 +23,7 @@ The provided list should be a Julia vector where each parameter and it's desired
 by a comma (`,`). These DIAMOND parameters used by default:
 
 ```
-["--evalue", 0.001, "--frameshift", 15, "--threads", "--ultra-sensitive", Sys.CPU_THREADS]
+["--evalue", 0.001, "--frameshift", 15, "--threads", Sys.CPU_THREADS, "--ultra-sensitive"]
 ```
 
 There are some things to keep in mind when constructing such a list on your own:
@@ -85,24 +85,10 @@ B -2 -1  3  4 -3  0  1 -1  0 -3 -4  0 -3 -3 -2  0 -1 -4 -3 -3  4  1 -1
 Z -1  0  0  1 -3  3  4 -2  0 -3 -3  1 -1 -3 -1  0 -1 -3 -2 -2  1  4 -1
 X  0 -1 -1 -1 -2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -2  0  0 -2 -1 -1 -1 -1 -1
 ```
-        "--seq-type"
-            help = "Type of input alignments (nucleotide/aminoacid; default: autodetect)"
-            default = "autodetect"
-            arg_type = String
-            metavar = "NAME"
-        "--species-delimiter"
-            help = "Used to separate the species name from the rest of the identifier in
-                    FASTA records (default: @)"
-            default = '@'
-            arg_type = Char
-            metavar = "CHARACTER"
-        "--threads"
-            help = "Number of threads to utilize (default: all available)"
-            default = Sys.CPU_THREADS
-            arg_type = Int64
-            metavar = "NUMBER"
-        "--wrap-column"
-            help = "Wrap output sequences at this column number (default: no wrap)"
-            default = 0
-            arg_type = Int64
-            metavar = "NUMBER"
+
+### Miscellaneous
+
+| **Command** | **Description** |                                         
+|----|----|
+| `--threads NUMBER` | The number of threads to utilize in total (default: all available threads) |
+| `--wrap-column NUMBER` | Wrap output FASTA sequences the provided column `NUMBER` (default: no wrap, everything on one line ) |
