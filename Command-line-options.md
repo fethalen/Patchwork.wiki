@@ -4,28 +4,17 @@
 |----|----|
 | `--contigs PATH` | Path to one or more nucleotide sequences in FASTA format (_required_). |
 | `--reference PATH` | Either (1) a path to one or more sequences in FASTA format or (2) a subject database (use `--database` for the latter; _required_). |
-| `--database` | The path provided `--reference` points to a database |
-| `--output-dir DIRECTORY` | Write output files to `DIRECTORY` (default: `patchwork_output`) |
+| `--database` | When specified, `--reference` points to a DIAMOND or a BLAST database |
+| `--output-dir PATH` | Write output files to `PATH` (default path: `patchwork_output`) |
 
---database"
-            help = "When specified, \"--reference\" points to a DIAMOND/BLAST database"
-            arg_type = Bool
-            action = :store_true
-        "--diamond-flags"
-            help = "Flags sent to DIAMOND"
-            arg_type = Vector
-            default = DIAMONDFLAGS
-            metavar = "LIST"
-        "--matrix"
-            help = "Set scoring matrix"
-            arg_type = String
-            default = "BLOSUM62"
-            metavar = "NAME"
-        "--custom-matrix"
-            help = "Use a custom scoring matrix"
-            arg_type = String
-            default = "BLOSUM62"
-            metavar = "PATH"
+### Alignment options
+
+| **Command** | **Description** |                                         
+|----|----|
+| `--diamond-flags LIST` | A list of flags used by DIAMOND |
+| `--matrix NAME` | Set the substitution matrix to `NAME` (default: BLOSUM62) |
+| `--custom-matrix ` | Set a custom substitution matrix |
+
         "--gapopen"
             help = "Set gap open penalty (positive integer)"
             arg_type = Int64
