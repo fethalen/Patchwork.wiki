@@ -1,6 +1,6 @@
 ### Input/output control
 
-| **Command** | **Description** |                                         
+| **Option** | **Description** |                                         
 |----|----|
 | `--contigs PATH` | Path to one or more nucleotide sequences in FASTA format (_required_). |
 | `--reference PATH` | Either (1) a path to one or more sequences in FASTA format or (2) a subject database (use `--database` for the latter; _required_). |
@@ -9,7 +9,7 @@
 
 ### Alignment options
 
-| **Command** | **Description** |                                         
+| **Option** | **Description** |                                         
 |----|----|
 | `--diamond-flags LIST` | A list of flags used by DIAMOND |
 | `--matrix NAME` | Set the substitution matrix to `NAME` (default: BLOSUM62) |
@@ -88,7 +88,7 @@ X  0 -1 -1 -1 -2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -2  0  0 -2 -1 -1 -1 -1 -1
 
 ### Miscellaneous
 
-| **Command** | **Description** |                                         
+| **Option** | **Description** |                                         
 |----|----|
 | `--threads NUMBER` | The number of threads to utilize in total (default: all available threads) |
 | `--wrap-column NUMBER` | Wrap output FASTA sequences the provided column `NUMBER` (default: no wrap, everything on one line ) |
