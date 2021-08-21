@@ -1,4 +1,4 @@
-### Input/output options
+### Input/output control
 
 | **Command** | **Description** |                                         
 |----|----|
