@@ -32,6 +32,8 @@ There are some things to keep in mind when constructing such a list on your own:
 2. `--threads`, `--query`, `--db`, `--outfmt`, and `--out` are all utilized by Patchwork and are thus forbidden
 3. Similarly, you may not change the BLAST algorithm that is used
 
+For a full list of DIAMOND options, see [DIAMOND's wiki](https://github.com/bbuchfink/diamond/wiki/3.-Command-line-options).
+
 #### Choosing a substitution matrix
 
 The following substitution matrices are available (BLOSUM62 is the default option).
