@@ -19,10 +19,11 @@
 
 #### Using custom DIAMOND flags
 
-The provided list should be a string in single quotes (`'`). These are the DIAMOND parameters used by default:
+The provided list should be a string enclosed in single quotes (`'`). 
+These parameters are passed onto DIAMOND by default:
 
 ```julia
---diamond-flags '--evalue 0.001 --frameshift 15 --threads Sys.CPU_THREADS --ultra-sensitive'
+--diamond-flags '--evalue 0.001 --frameshift 15 --ultra-sensitive'
 ```
 
 There are some things to keep in mind when constructing such a list on your own:
