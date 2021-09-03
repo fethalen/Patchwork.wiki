@@ -19,11 +19,10 @@
 
 #### Using custom DIAMOND flags
 
-The provided list should be a Julia vector where each parameter and it's desired value is separated
-by a comma (`,`). These are the DIAMOND parameters used by default:
+The provided list should be a string in single quotes (`'`). These are the DIAMOND parameters used by default:
 
 ```julia
-["--evalue", 0.001, "--frameshift", 15, "--threads", Sys.CPU_THREADS, "--ultra-sensitive"]
+--diamond-flags '--evalue 0.001 --frameshift 15 --threads Sys.CPU_THREADS --ultra-sensitive'
 ```
 
 There are some things to keep in mind when constructing such a list on your own:
