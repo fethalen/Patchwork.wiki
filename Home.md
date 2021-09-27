@@ -1,4 +1,4 @@
-> Note: Patchwork and the Patchwork wiki are both in the construction stage 🚧.
+> Note: Patchwork and the Patchwork Wiki are both in the construction stage 🚧.
 
 Welcome to the documentation for Patchwork. Use the sidebar to navigate to the section your interested in.
 
