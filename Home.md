@@ -7,8 +7,11 @@ Patchwork is an alignment-based program for retrieving and concatenating phyloge
 ```
 usage: Patchwork.jl [--contigs PATH [PATH...]]
                     --reference PATH [PATH...] [--search-results PATH]
-                    [--database PATH] [--output-dir PATH]
-                    [--fasta-extension STRING] [--matrix NAME]
+                    [--database PATH] [--matrix NAME]
+                    [--custom-matrix PATH]
+                    [--species-delimiter CHARACTER]
+                    [--fasta-extension STRING] [--wrap-column NUMBER]
+                    [--no-plots] [--output-dir PATH] [--overwrite]
                     [--query-gencode NUMBER] [--strand STRING]
                     [--min-orf NUMBER] [--fast] [--mid-sensitive]
                     [--sensitive] [--more-sensitive]
@@ -19,52 +22,59 @@ usage: Patchwork.jl [--contigs PATH [PATH...]]
                     [--max-hsps NUMBER] [--id PERCENTAGE]
                     [--query-cover PERCENTAGE]
                     [--subject-cover PERCENTAGE] [--masking MODE]
-                    [--len NUMBER] [--custom-matrix PATH]
-                    [--gapopen NUMBER] [--gapextend NUMBER]
-                    [--retain-stops] [--retain-ambiguous]
+                    [--len NUMBER] [--gapopen NUMBER]
+                    [--gapextend NUMBER] [--retain-stops]
+                    [--retain-ambiguous] [--no-trimming]
                     [--window-size NUMBER]
                     [--required-distance NUMBER] [--threads NUMBER]
-                    [--species-delimiter CHARACTER] [--no-trimming]
-                    [--no-plots] [--wrap-column NUMBER] [--overwrite]
-                    [--version] [-h]
+                    [--block-size NUMBER] [--version] [-h]
 
 Alignment-based retrieval and concatenation of phylogenetic markers
 from whole-genome sequencing data
 
 optional arguments:
+  --version             show version information and exit
+  -h, --help            show this help message and exit
+
+input/output:
   --contigs PATH [PATH...]
-                        Path to one or more sequences in FASTA format
+                        PATH to 1+ nucleotide sequence files in FASTA
+                        or FASTQ format. Can be GZip compressed.
   --reference PATH [PATH...]
-                        A path to one or more sequences in FASTA
-                        format. Additionally, you can also provide a
-                        DIAMOND output file in tabular format (use
-                        --search-results) or a DIAMOND or BLAST
-                        database (use --database).
+                        PATH to 1+ amino acid sequence files in the
+                        FASTA format.
   --search-results PATH
-                        Provide a DIAMOND output file in tabular
-                        format. The first line of such files is
-                        considered to be the header. Please adhere to
-                        Patchwork's DIAMOND output format: 6 qseqid
-                        sseqid pident length mismatch gapopen qstart
-                        qend sstart send evalue bitscore qframe sseq
-                        seq.
-  --database PATH       Provide a subject DIAMOND or BLAST database to
+                        PATH to a tabular DIAMOND output file, with
+                        one header line in format: 6 qseqid sseqid
+                        pident length mismatch gapopen qstart qend
+                        sstart send evalue bitscore qframe sseq seq.
+  --database PATH       Path to a subject DIAMOND or BLAST database to
                         search against.
-  --output-dir PATH     Write output files to this directory (default:
-                        "patchwork_output")
+  --matrix NAME         Specifies the NAME of the scoring matrix
+  --custom-matrix PATH  PATH to a custom scoring matrix
+  --species-delimiter CHARACTER
+                        Set the CHARACTER used to separate the OTU
+                        from the rest in sequence IDs (type: Char,
+                        default: '@')
   --fasta-extension STRING
                         Filetype extension used for output FASTA files
                         (default: ".fas")
-  --matrix NAME         Set scoring matrix
+  --wrap-column NUMBER  Wrap output sequences at column NUMBER. 0 = no
+                        wrap (type: Int64, default: 0)
+  --no-plots            Do not include plots
+  --output-dir PATH     Write output files to this directory PATH
+                        (default: "patchwork_output")
+  --overwrite           Overwrite old content in the output directory
+
+DIAMOND BLASTX:
   --query-gencode NUMBER
-                        The genetic code DIAMOND uses for translation
-                        of query sequences. All allowed values can be
-                        found on the NCBI website. The Standard Code
-                        is used by default (type: Int64)
-  --strand STRING       Set the query strand that DIAMOND uses for
-                        alignments. Allowed values are: 'both',
-                        'plus', and 'minus'. By default, both strands
-                        are searched
+                        Genetic code used for translation of query
+                        sequences. A list of possible values can be
+                        found on the NCBI website. Standard Code is
+                        used by default (type: Int64)
+  --strand STRING       Specifies the strand of the query. Possible
+                        values are: 'both', 'plus', and 'minus'. Both
+                        strands are searched by default
   --min-orf NUMBER      DIAMOND ignores translated sequences with
                         smaller open reading frames. Default is:
                         disabled for sequences smaller than 30, 20 fro
@@ -127,37 +137,35 @@ optional arguments:
                         BLASTP SEG masking. Note that the latter
                         requires a DIAMOND version >= 2.0.12. (type:
                         Int64, default: 0)
+
+alignment:
   --len NUMBER          Discard DIAMOND hits shorter than the provided
-                        length (type: Int64)
-  --custom-matrix PATH  Use a custom scoring matrix
-  --gapopen NUMBER      Set gap open penalty (positive integer) (type:
-                        Int64)
-  --gapextend NUMBER    Set gap extension penalty (positive integer)
-                        (type: Int64)
+                        NUMBER (type: Int64)
+  --gapopen NUMBER      Set the gap open penalty to this positive
+                        NUMBER (type: Int64)
+  --gapextend NUMBER    Set the gap extension penalty to this positive
+                        NUMBER (type: Int64)
   --retain-stops        Do not remove stop codons (`*`) in the output
                         sequences
   --retain-ambiguous    Do not remove ambiguous characters from the
                         output sequences
-  --window-size NUMBER  For the sliding window alignment trimming
-                        step, specifices the number of positions to
-                        average across (default: 4) (type: Int64,
-                        default: 4)
+
+sliding window:
+  --no-trimming         Skip sliding window-based trimming of
+                        alignments
+  --window-size NUMBER  Specifices the NUMBER of positions to average
+                        across (type: Int64, default: 4)
   --required-distance NUMBER
-                        For the sliding window alignment trimming
-                        step, specifies the average distance required
-                        (default: -7.0) (type: Float64, default: -7.0)
-  --threads NUMBER      Number of threads to utilize (default: all
-                        available) (type: Int64, default: 16)
-  --species-delimiter CHARACTER
-                        Used to distinguish the OTU from the rest in
-                        sequence IDs (type: Char, default: '@')
-  --no-trimming         Do not perform sliding window-based trimming
-                        of alignments
-  --no-plots            Save time by skipping plots
-  --wrap-column NUMBER  Wrap output sequences at this column number
-                        (default: no wrap) (type: Int64, default: 0)
-  --overwrite           Overwrite output from previous runs without
-                        warning
-  --version             show version information and exit
-  -h, --help            show this help message and exit
+                        Specifies the average distance required (type:
+                        Float64, default: -7.0)
+
+resources:
+  --threads NUMBER      Number of threads to utilize (type: Int64,
+                        default: 12)
+  --block-size NUMBER   Billions of sequence letters to be processed
+                        at a time. A larger block size
+                        leads to increased performance at the expense
+                        of disk and memory usage. Values
+                        >20 are not recommended. (type: Float64,
+                        default: 2.0)
 ```
